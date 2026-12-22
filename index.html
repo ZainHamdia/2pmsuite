@@ -101,7 +101,7 @@
 
           <div class="hero-actions">
             <a href="#expertise" class="btn btn-primary">
-              Explore Offerings
+              Explore Solutions
               <span aria-hidden="true">&rarr;</span>
             </a>
             <a href="#inquire" class="btn btn-secondary">
@@ -153,7 +153,7 @@
         <div class="section-header">
           <div class="section-header-left">
             <span class="section-path">
-              <span class="path-accent">OFFERINGS</span>
+              <span class="path-accent">SOLUTIONS</span>
               <span>/</span>
               <span>AREAS OF EXPERTISE</span>
             </span>
@@ -297,8 +297,8 @@
               Integrated expertise across these six areas connects leaders, teams, and strategy to unlock the full potential of organizations and the people within them.
             </p>
           </div>
-          <a href="#inquire" class="btn btn-primary" data-prefill="Areas of Expertise Inquiry">
-            Inquire About Offerings &rarr;
+          <a href="#inquire" class="btn btn-primary" data-prefill="Solutions Inquiry">
+            Inquire About Solutions &rarr;
           </a>
         </div>
       </div>
@@ -428,7 +428,7 @@
         <div class="section-header" style="margin-bottom: 32px;">
           <div class="section-header-left">
             <span class="section-path">
-              <span class="path-accent">OFFERINGS</span>
+              <span class="path-accent">SOLUTIONS</span>
               <span>/</span>
               <span>EXECUTIVE FACILITATION</span>
             </span>
@@ -443,7 +443,7 @@
         <div class="facilitation-split">
           <div class="facilitation-card">
             <h3 class="facilitation-card-heading">Facilitated Sessions &amp; Workshops</h3>
-            <p class="facilitation-card-sub">Select a session to pre-fill an inquiry below.</p>
+            <p class="facilitation-card-sub">Select a session to inquire by email below.</p>
 
             <div class="facilitation-rows" role="list">
               <div class="facilitation-row" role="listitem">
@@ -626,66 +626,51 @@
         </div>
 
         <div class="connect-grid">
-          <div class="form-card">
-            <h3>Send an inquiry</h3>
+          <div class="contact-card">
+            <h3>Connect by email</h3>
             <p class="form-subtitle">Direct and personal. Every note is read and answered directly.</p>
 
-            <form id="inquiryForm" novalidate>
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label" for="contactName">Your name</label>
-                  <input type="text" id="contactName" class="input-field" placeholder="Full name" required />
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="contactEmail">Email address</label>
-                  <input type="email" id="contactEmail" class="input-field" placeholder="name@organization.com" required />
-                </div>
+            <div class="contact-email-box">
+              <span class="contact-email-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="M3 7l9 6 9-6" />
+                </svg>
+              </span>
+              <div class="contact-email-meta">
+                <span class="contact-email-label">Direct Email</span>
+                <a
+                  href="mailto:angie@2pmsuite.com?subject=2PM%20Suite%20Inquiry"
+                  class="contact-email-address"
+                  id="directEmailLink"
+                >
+                  angie@2pmsuite.com
+                </a>
               </div>
+            </div>
 
-              <div class="form-group">
-                <label class="form-label" for="contactOrg">Organization or practice (optional)</label>
-                <input type="text" id="contactOrg" class="input-field" placeholder="Organization name" />
-              </div>
+            <div class="contact-topic-note" id="contactTopicNote" hidden>
+              <span>Inquiry focus: <strong id="contactTopicLabel"></strong></span>
+              <button type="button" class="contact-topic-clear" id="clearTopicBtn" aria-label="Clear selected topic">&times;</button>
+            </div>
 
-              <div class="form-group">
-                <label class="form-label" for="contactTopic">Area of interest</label>
-                <select id="contactTopic" class="input-field">
-                  <option value="General 2PM Suite Inquiry">General 2PM Suite™ Inquiry</option>
-                  <optgroup label="Areas of Expertise">
-                    <option value="Areas of Expertise Inquiry">All Areas of Expertise</option>
-                    <option value="Leadership Development">Leadership Development</option>
-                    <option value="Team Performance & Organizational Effectiveness">Team Performance &amp; Organizational Effectiveness</option>
-                    <option value="Strategy, Growth & Business Performance">Strategy, Growth &amp; Business Performance</option>
-                    <option value="Professional Development">Professional Development</option>
-                    <option value="Executive Advisory & Consulting">Executive Advisory &amp; Consulting</option>
-                    <option value="Executive Communications & Thought Leadership">Executive Communications &amp; Thought Leadership</option>
-                  </optgroup>
-                  <optgroup label="Core Programs">
-                    <option value="Core Programs (Align Leaders / Empower Teams / Drive Results)">Core Programs (Align Leaders / Empower Teams / Drive Results)</option>
-                  </optgroup>
-                  <optgroup label="Executive Facilitation">
-                    <option value="Executive Facilitation">Executive Facilitation (General)</option>
-                    <option value="Leadership Offsites">Leadership Offsites</option>
-                    <option value="Team Vision, Values and Brand Workshops">Team Vision, Values and Brand Workshops</option>
-                    <option value="Annual Business Planning Offsite">Annual Business Planning Offsite</option>
-                    <option value="Five-Year Vision Workshops">Five-Year Vision Workshops</option>
-                    <option value="Innovation Workshops">Innovation Workshops</option>
-                    <option value="Executive Retreats">Executive Retreats</option>
-                  </optgroup>
-                </select>
-              </div>
+            <p class="contact-guidance">
+              Include a brief note about your organization, priorities, or the solutions you would like to explore.
+            </p>
 
-              <div class="form-group">
-                <label class="form-label" for="contactMessage">Message</label>
-                <textarea id="contactMessage" class="input-field" placeholder="Share a bit about your team, priorities, or questions..." required></textarea>
-              </div>
-
-              <div class="form-actions">
-                <button type="reset" class="btn btn-secondary">Clear</button>
-                <button type="submit" class="btn btn-primary">Send inquiry</button>
-              </div>
-              <div class="form-feedback" id="inquiryFeedback" role="status" aria-live="polite"></div>
-            </form>
+            <div class="contact-actions">
+              <a
+                href="mailto:angie@2pmsuite.com?subject=2PM%20Suite%20Inquiry"
+                class="btn btn-primary"
+                id="emailCtaBtn"
+              >
+                Email Angie &rarr;
+              </a>
+              <button type="button" class="btn btn-secondary" id="copyEmailBtn" data-email="angie@2pmsuite.com">
+                Copy email address
+              </button>
+            </div>
+            <div class="form-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
           </div>
 
           <aside class="wash-panel">
@@ -731,7 +716,7 @@
         </div>
 
         <div class="footer-col">
-          <h4>Offerings</h4>
+          <h4>Solutions</h4>
           <ul class="footer-links">
             <li><a href="#expertise">Areas of Expertise</a></li>
             <li><a href="#programs">Core Programs</a></li>
@@ -743,7 +728,7 @@
           <h4>Connect</h4>
           <ul class="footer-links">
             <li><a href="#founder">About Angie</a></li>
-            <li><a href="#inquire">Inquire</a></li>
+            <li><a href="mailto:angie@2pmsuite.com">angie@2pmsuite.com</a></li>
             <li>
               <a href="https://angielatif.com" target="_blank" rel="noopener noreferrer">
                 Angielatif.com &#8599;

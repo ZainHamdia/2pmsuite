@@ -7,7 +7,7 @@ Official business website for **2PM Suite™ | Leadership & Organizational Perfo
 - **Areas of Expertise**: Leadership Development; Team Performance & Organizational Effectiveness; Strategy, Growth & Business Performance; Professional Development; Executive Advisory & Consulting; Executive Communications & Thought Leadership.
 - **Core Programs & Approach**: Three pillars (*Align Leaders*, *Empower Teams*, *Drive Results*), nine signature programs, and the *Discover → Engage → Develop → Execute* approach.
 - **Executive Facilitation**: Leadership Offsites; Team Vision, Values and Brand Workshops; Annual Business Planning Offsite; Five-Year Vision Workshops; Innovation Workshops; Executive Retreats.
-- **Founder & Inquiry**: Angie Latif founder profile and direct inquiry form.
+- **Founder & Contact**: Angie Latif founder profile and direct email contact (`angie@2pmsuite.com`).
 
 ## Local Preview
 
