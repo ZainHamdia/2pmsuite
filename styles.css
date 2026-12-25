@@ -1090,27 +1090,25 @@ main {
 }
 
 /* ==========================================================================
-   INQUIRE / CONTACT (Direct Email Card + Soft Wash Side Panel)
+   INQUIRE / CONTACT (UI-Inspired Form Card + Soft Wash Side Panel)
    ========================================================================== */
 
 .connect-grid {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
   gap: 28px;
-  align-items: stretch;
+  align-items: start;
 }
 
-.contact-card {
+.form-card {
   background: var(--bg-white);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-lg);
   padding: 36px;
   box-shadow: var(--shadow-card);
-  display: flex;
-  flex-direction: column;
 }
 
-.contact-card h3 {
+.form-card h3 {
   font-family: var(--font-serif);
   font-size: 1.6rem;
   font-weight: 500;
@@ -1124,124 +1122,57 @@ main {
   margin: 0 0 26px;
 }
 
-.contact-email-box {
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.form-group {
   display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 22px 24px;
-  border-radius: var(--radius-md);
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.form-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
   background: var(--bg-field);
-  border: 1px solid var(--border-light);
+  color: var(--ink-primary);
+  font-size: 14.5px;
   transition: border-color var(--transition), background-color var(--transition);
 }
 
-.contact-email-box:hover {
-  border-color: var(--border-wash);
-  background: var(--bg-canvas);
+.input-field:focus {
+  outline: none;
+  background: var(--bg-white);
+  border-color: var(--teal-700);
 }
 
-.contact-email-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--navy-850);
-  color: #ffffff;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
+textarea.input-field {
+  min-height: 120px;
+  resize: vertical;
 }
 
-.contact-email-icon svg {
-  width: 22px;
-  height: 22px;
-}
-
-.contact-email-meta {
+.form-actions {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.contact-email-label {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--teal-700);
-}
-
-.contact-email-address {
-  font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
-  font-weight: 500;
-  color: var(--ink-primary);
-  line-height: 1.2;
-  word-break: break-word;
-  transition: color var(--transition);
-}
-
-.contact-email-address:hover {
-  color: var(--teal-700);
-}
-
-.contact-topic-note {
-  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
-  margin-top: 18px;
-  padding: 10px 14px;
-  border-radius: var(--radius-sm);
-  background: var(--wash-panel);
-  border: 1px solid var(--border-wash);
-  font-size: 13.5px;
-  color: var(--ink-body);
-}
-
-.contact-topic-note[hidden] {
-  display: none;
-}
-
-.contact-topic-note strong {
-  color: var(--ink-primary);
-  font-weight: 600;
-}
-
-.contact-topic-clear {
-  background: none;
-  border: none;
-  color: var(--ink-muted);
-  font-size: 18px;
-  line-height: 1;
-  padding: 2px 6px;
-  cursor: pointer;
-  border-radius: 4px;
-  transition: color var(--transition), background-color var(--transition);
-}
-
-.contact-topic-clear:hover {
-  color: var(--ink-primary);
-  background: rgba(11, 28, 57, 0.06);
-}
-
-.contact-guidance {
-  margin: 22px 0 0;
-  font-size: 14.5px;
-  line-height: 1.66;
-  color: var(--ink-body);
-}
-
-.contact-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-top: 26px;
+  padding-top: 6px;
 }
 
 .form-feedback {
-  margin-top: 14px;
+  margin-top: 16px;
   font-size: 14px;
   font-weight: 500;
   min-height: 20px;
@@ -1408,6 +1339,7 @@ main {
   .expertise-grid,
   .pillars-grid,
   .approach-grid,
+  .form-row,
   .footer-grid {
     grid-template-columns: 1fr;
   }
@@ -1418,14 +1350,9 @@ main {
   }
 
   .facilitation-card,
-  .contact-card,
+  .form-card,
   .wash-panel,
   .approach-strip {
     padding: 24px;
-  }
-
-  .contact-email-box {
-    padding: 18px;
-    gap: 14px;
   }
 }

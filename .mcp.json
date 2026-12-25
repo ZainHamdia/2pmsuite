@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "ssh_vps": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@idletoaster/ssh-mcp-server"
+      ],
+      "env": {
+        "SSH_HOST": "185.224.139.248",
+        "SSH_ALLOW_HOSTS": "185.224.139.248",
+        "SSH_PRIVATE_KEY": "/Users/ahmedabdeen/.ssh/solidbundle"
+      }
+    }
+  }
+}

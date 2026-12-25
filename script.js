@@ -1,6 +1,6 @@
 /* ==========================================================================
    2PM Suite™ — Leadership & Organizational Performance
-   Navigation, Program Pillar Tabs, Email Topic Pre-fill & Clipboard Copy
+   Navigation, Program Pillar Tabs, Pre-fill & Inquiry Delivery
    ========================================================================== */
 
 (function () {
@@ -78,42 +78,18 @@
   });
 
   /* ------------------------------------------------------------------------
-     Direct Email Subject Pre-fill from Facilitation & Solutions Links
+     Inquiry Topic Pre-fill from Facilitation & Solutions Links
      ------------------------------------------------------------------------ */
-  const DIRECT_EMAIL = 'angie@2pmsuite.com';
-  const DEFAULT_SUBJECT = '2PM Suite Inquiry';
-  const directEmailLink = document.getElementById('directEmailLink');
-  const emailCtaBtn = document.getElementById('emailCtaBtn');
-  const topicNote = document.getElementById('contactTopicNote');
-  const topicLabel = document.getElementById('contactTopicLabel');
-  const clearTopicBtn = document.getElementById('clearTopicBtn');
-
-  function setEmailTopic(topic) {
-    const subject = topic ? `2PM Suite Inquiry: ${topic}` : DEFAULT_SUBJECT;
-    const mailtoHref = `mailto:${DIRECT_EMAIL}?subject=${encodeURIComponent(subject)}`;
-
-    if (directEmailLink) {
-      directEmailLink.setAttribute('href', mailtoHref);
-    }
-    if (emailCtaBtn) {
-      emailCtaBtn.setAttribute('href', mailtoHref);
-    }
-    if (topicNote && topicLabel) {
-      if (topic) {
-        topicLabel.textContent = topic;
-        topicNote.hidden = false;
-      } else {
-        topicLabel.textContent = '';
-        topicNote.hidden = true;
-      }
-    }
-  }
+  const topicSelect = document.getElementById('contactTopic');
 
   document.querySelectorAll('[data-prefill]').forEach((el) => {
     el.addEventListener('click', (e) => {
       const value = el.getAttribute('data-prefill');
-      if (value) {
-        setEmailTopic(value);
+      if (topicSelect && value) {
+        const exists = Array.from(topicSelect.options).some((opt) => opt.value === value);
+        if (exists) {
+          topicSelect.value = value;
+        }
       }
       const target = document.getElementById('inquire');
       if (target) {
@@ -123,64 +99,45 @@
     });
   });
 
-  if (clearTopicBtn) {
-    clearTopicBtn.addEventListener('click', () => {
-      setEmailTopic('');
-    });
-  }
-
   /* ------------------------------------------------------------------------
-     Copy Email Address to Clipboard
+     Inquiry Form Submission (mailto: delivery to angie@2pmsuite.com)
      ------------------------------------------------------------------------ */
-  const copyEmailBtn = document.getElementById('copyEmailBtn');
-  const copyFeedback = document.getElementById('copyFeedback');
-  let copyTimer = null;
+  const INQUIRY_EMAIL = 'angie@2pmsuite.com';
+  const inquiryForm = document.getElementById('inquiryForm');
+  const feedback = document.getElementById('inquiryFeedback');
 
-  if (copyEmailBtn && copyFeedback) {
-    copyEmailBtn.addEventListener('click', async () => {
-      const email = copyEmailBtn.getAttribute('data-email') || DIRECT_EMAIL;
-      let copied = false;
+  if (inquiryForm && feedback) {
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
 
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        try {
-          await navigator.clipboard.writeText(email);
-          copied = true;
-        } catch (err) {
-          copied = false;
-        }
+      const name = (document.getElementById('contactName').value || '').trim();
+      const email = (document.getElementById('contactEmail').value || '').trim();
+      const org = (document.getElementById('contactOrg').value || '').trim();
+      const topic = (document.getElementById('contactTopic').value || '').trim() || 'General 2PM Suite Inquiry';
+      const message = (document.getElementById('contactMessage').value || '').trim();
+
+      if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message) {
+        feedback.style.color = '#a33b4a';
+        feedback.textContent = 'Please provide your name, a valid email address, and a brief message.';
+        return;
       }
 
-      if (!copied) {
-        const helper = document.createElement('textarea');
-        helper.value = email;
-        helper.setAttribute('readonly', '');
-        helper.style.position = 'fixed';
-        helper.style.opacity = '0';
-        document.body.appendChild(helper);
-        helper.select();
-        try {
-          copied = document.execCommand('copy');
-        } catch (err) {
-          copied = false;
-        }
-        document.body.removeChild(helper);
-      }
+      const subject = `2PM Suite Inquiry: ${topic}`;
+      const bodyLines = [
+        `Name: ${name}`,
+        `Email: ${email}`,
+        ...(org ? [`Organization / Practice: ${org}`] : []),
+        `Area of Interest: ${topic}`,
+        '',
+        'Message:',
+        message
+      ];
+      const mailtoUrl = `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\r\n'))}`;
 
-      if (copyTimer) {
-        clearTimeout(copyTimer);
-      }
+      window.location.href = mailtoUrl;
 
-      if (copied) {
-        copyFeedback.style.color = 'var(--teal-700)';
-        copyFeedback.textContent = `${email} copied to clipboard.`;
-        copyEmailBtn.textContent = 'Copied!';
-        copyTimer = setTimeout(() => {
-          copyEmailBtn.textContent = 'Copy email address';
-        }, 2500);
-      } else {
-        copyFeedback.style.color = 'var(--ink-muted)';
-        copyFeedback.textContent = `Email address: ${email}`;
-      }
+      feedback.style.color = 'var(--teal-700)';
+      feedback.textContent = `Opening your email client to send your inquiry to ${INQUIRY_EMAIL}.`;
     });
   }
 })();

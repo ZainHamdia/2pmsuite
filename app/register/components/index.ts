@@ -1,0 +1,1 @@
+export { InviteRegisterForm } from "./InviteRegisterForm"

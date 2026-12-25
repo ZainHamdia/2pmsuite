@@ -1,0 +1,243 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  /* 2PM Light Mode (Default) */
+  :root {
+    /* Core backgrounds */
+    --background: 210 40% 98%; /* #F8FAFC */
+    --foreground: 222 47% 11%; /* #0F172A */
+
+    /* Card surfaces */
+    --card: 0 0% 100%; /* #FFFFFF */
+    --card-foreground: 222 47% 11%; /* #0F172A */
+
+    /* Popover surfaces */
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Primary - 2PM Dark Navy */
+    --primary: 234 30% 25%; /* #2D3154 */
+    --primary-foreground: 0 0% 100%; /* #FFFFFF */
+
+    /* Secondary */
+    --secondary: 210 40% 96%; /* #F1F5F9 */
+    --secondary-foreground: 222 47% 11%;
+
+    /* Muted */
+    --muted: 210 40% 96%; /* #F1F5F9 */
+    --muted-foreground: 215 16% 63%; /* #94A3B8 */
+
+    /* Accent */
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%; /* #EF4444 */
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & Inputs */
+    --border: 214 32% 91%; /* #E2E8F0 */
+    --input: 214 32% 91%;
+    --ring: 234 30% 25%; /* #2D3154 - matches primary */
+
+    /* Chart colors */
+    --chart-1: 176 78% 43%;
+    --chart-2: 160 84% 39%;
+    --chart-3: 37 91% 55%;
+    --chart-4: 221 83% 53%;
+    --chart-5: 262 83% 58%;
+
+    /* Border radius */
+    --radius: 0.75rem;
+
+    /* Sidebar - Light */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 234 30% 25%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 40% 96%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 234 30% 25%;
+
+    /* 2PM Custom Colors */
+    --pm-blue: 234 30% 25%; /* #2D3154 */
+    --pm-blue-hover: 235 35% 19%; /* #1F2240 */
+    --pm-blue-muted: 229 36% 91%; /* #E0E3F0 */
+  }
+
+  /* 2PM Dark Mode */
+  .dark {
+    /* Core backgrounds */
+    --background: 216 28% 4%; /* #0A0E14 */
+    --foreground: 210 40% 96%; /* #F1F5F9 */
+
+    /* Card surfaces */
+    --card: 220 24% 10%; /* #12161F */
+    --card-foreground: 210 40% 96%;
+
+    /* Popover surfaces */
+    --popover: 220 24% 10%;
+    --popover-foreground: 210 40% 96%;
+
+    /* Primary - 2PM Turquoise (for dark mode visibility) */
+    --primary: 176 78% 43%; /* #18C3B8 */
+    --primary-foreground: 222 47% 11%; /* #0F172A */
+
+    /* Secondary */
+    --secondary: 220 17% 14%; /* #1A1F2A */
+    --secondary-foreground: 210 40% 96%;
+
+    /* Muted */
+    --muted: 220 17% 14%;
+    --muted-foreground: 215 16% 63%; /* #94A3B8 */
+
+    /* Accent */
+    --accent: 220 17% 14%;
+    --accent-foreground: 210 40% 96%;
+
+    /* Destructive */
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & Inputs */
+    --border: 217 19% 27%; /* #2D3748 */
+    --input: 217 19% 27%;
+    --ring: 176 78% 43%;
+
+    /* Chart colors - Dark mode variants */
+    --chart-1: 176 78% 43%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 37 80% 55%;
+    --chart-4: 221 70% 50%;
+    --chart-5: 262 70% 60%;
+
+    /* Sidebar - Dark */
+    --sidebar-background: 216 28% 4%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 176 78% 43%;
+    --sidebar-primary-foreground: 222 47% 11%;
+    --sidebar-accent: 220 17% 14%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 217 19% 27%;
+    --sidebar-ring: 176 78% 43%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* 2PM Platform Styles */
+@layer components {
+  /* 2PM gradient for buttons and accents (navy → turquoise) */
+  .pm-gradient {
+    background: linear-gradient(135deg, #2D3154 0%, #18C3B8 100%);
+  }
+
+  .pm-gradient:hover {
+    background: linear-gradient(135deg, #1F2240 0%, #14A89F 100%);
+  }
+
+  /* Glass morphism - Light mode */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* Glass morphism - Dark mode */
+  .dark .glass-card {
+    background: rgba(18, 22, 31, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  /* Progress bar gradient (turquoise) */
+  .pm-progress {
+    background: linear-gradient(to right, #18C3B8, #14A89F);
+  }
+
+  /* Focus glow effect */
+  .pm-focus-glow {
+    box-shadow: 0 0 0 3px rgba(24, 195, 184, 0.2);
+  }
+
+  /* Card hover effect */
+  .pm-card-hover {
+    @apply transition-all duration-200 ease-in-out;
+  }
+
+  .pm-card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(24, 195, 184, 0.15);
+  }
+
+  .dark .pm-card-hover:hover {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(24, 195, 184, 0.15);
+  }
+
+  /* Button shadow */
+  .pm-button-shadow {
+    box-shadow: 0 4px 12px rgba(24, 195, 184, 0.25);
+  }
+
+  /* Text glow for headers */
+  .pm-text-glow {
+    text-shadow: 0 0 16px rgba(24, 195, 184, 0.3);
+  }
+
+  /* Select dropdown improvements */
+  [data-radix-select-content] {
+    @apply bg-card border-border;
+  }
+
+  [data-radix-select-item] {
+    @apply text-foreground;
+  }
+
+  [data-radix-select-item]:hover,
+  [data-radix-select-item]:focus,
+  [data-radix-select-item][data-highlighted] {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  /* Shimmer loading animation */
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s infinite;
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 25%,
+      hsl(var(--muted-foreground) / 0.1) 50%,
+      hsl(var(--muted)) 75%
+    );
+    background-size: 200% 100%;
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    @apply animate-pulse bg-muted rounded;
+  }
+}
