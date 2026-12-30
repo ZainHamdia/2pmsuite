@@ -100,44 +100,89 @@
   });
 
   /* ------------------------------------------------------------------------
-     Inquiry Form Submission (mailto: delivery to angie@2pmsuite.com)
+     Inquiry Form Submission (delivered to angie@2pmsuite.com by FormSubmit)
+
+     FormSubmit only delivers after the inbox owner clicks "Activate" in the
+     one-time email it sends on the first submission. Until then every request
+     returns success: "false", and the reason is logged to the console below.
      ------------------------------------------------------------------------ */
   const INQUIRY_EMAIL = 'angie@2pmsuite.com';
+  const INQUIRY_ENDPOINT = `https://formsubmit.co/ajax/${INQUIRY_EMAIL}`;
   const inquiryForm = document.getElementById('inquiryForm');
   const feedback = document.getElementById('inquiryFeedback');
 
   if (inquiryForm && feedback) {
-    inquiryForm.addEventListener('submit', (e) => {
+    const submitBtn = inquiryForm.querySelector('button[type="submit"]');
+    const submitLabel = submitBtn.textContent;
+    const fieldValue = (id) => (document.getElementById(id).value || '').trim();
+
+    const showFeedback = (color, text) => {
+      feedback.style.color = color;
+      feedback.textContent = text;
+    };
+
+    inquiryForm.addEventListener('reset', () => showFeedback('', ''));
+
+    inquiryForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (submitBtn.disabled) return;
 
-      const name = (document.getElementById('contactName').value || '').trim();
-      const email = (document.getElementById('contactEmail').value || '').trim();
-      const org = (document.getElementById('contactOrg').value || '').trim();
-      const topic = (document.getElementById('contactTopic').value || '').trim() || 'General 2PM Suite Inquiry';
-      const message = (document.getElementById('contactMessage').value || '').trim();
+      const name = fieldValue('contactName');
+      const email = fieldValue('contactEmail');
+      const org = fieldValue('contactOrg');
+      const topic = fieldValue('contactTopic') || 'General 2PM Suite Inquiry';
+      const message = fieldValue('contactMessage');
 
-      if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message) {
-        feedback.style.color = '#a33b4a';
-        feedback.textContent = 'Please provide your name, a valid email address, and a brief message.';
+      if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message) {
+        showFeedback('#a33b4a', 'Please provide your name, a valid email address, and a brief message.');
         return;
       }
 
-      const subject = `2PM Suite Inquiry: ${topic}`;
-      const bodyLines = [
-        `Name: ${name}`,
-        `Email: ${email}`,
-        ...(org ? [`Organization / Practice: ${org}`] : []),
-        `Area of Interest: ${topic}`,
-        '',
-        'Message:',
-        message
-      ];
-      const mailtoUrl = `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\r\n'))}`;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      showFeedback('var(--ink-muted)', 'Sending your inquiry...');
 
-      window.location.href = mailtoUrl;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 20000);
 
-      feedback.style.color = 'var(--teal-700)';
-      feedback.textContent = `Opening your email client to send your inquiry to ${INQUIRY_EMAIL}.`;
+      try {
+        const response = await fetch(INQUIRY_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            name,
+            email,
+            organization: org || 'Not specified',
+            topic,
+            message,
+            _subject: `2PM Suite Inquiry: ${topic}`,
+            _replyto: email,
+            _template: 'table',
+            _honey: fieldValue('contactWebsite')
+          }),
+          signal: controller.signal
+        });
+        const result = await response.json().catch(() => null);
+
+        if (!response.ok || !result || String(result.success) !== 'true') {
+          throw new Error((result && result.message) || `HTTP ${response.status}`);
+        }
+
+        inquiryForm.reset();
+        showFeedback('var(--teal-700)', `Thank you, ${name}. Your inquiry has been sent.`);
+      } catch (err) {
+        console.error('Inquiry form delivery failed:', err);
+        showFeedback('#a33b4a', 'Your inquiry could not be sent. Please try again, or email ');
+        const link = document.createElement('a');
+        link.href = `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent(`2PM Suite Inquiry: ${topic}`)}&body=${encodeURIComponent(message)}`;
+        link.textContent = INQUIRY_EMAIL;
+        link.style.textDecoration = 'underline';
+        feedback.append(link, '.');
+      } finally {
+        clearTimeout(timer);
+        submitBtn.disabled = false;
+        submitBtn.textContent = submitLabel;
+      }
     });
   }
 })();
