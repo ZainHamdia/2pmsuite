@@ -100,14 +100,12 @@
   });
 
   /* ------------------------------------------------------------------------
-     Inquiry Form Submission (delivered to angie@2pmsuite.com by FormSubmit)
+     Inquiry Form Submission (delivered to angie@2pmsuite.com by Web3Forms)
 
-     FormSubmit only delivers after the inbox owner clicks "Activate" in the
-     one-time email it sends on the first submission. Until then every request
-     returns success: "false", and the reason is logged to the console below.
+     The access key is public by design: it only identifies the receiving inbox.
      ------------------------------------------------------------------------ */
   const INQUIRY_EMAIL = 'angie@2pmsuite.com';
-  const INQUIRY_ENDPOINT = `https://formsubmit.co/ajax/${INQUIRY_EMAIL}`;
+  const WEB3FORMS_ACCESS_KEY = 'adb8a2d4-5af2-4564-83a7-71ee94081ed3';
   const inquiryForm = document.getElementById('inquiryForm');
   const feedback = document.getElementById('inquiryFeedback');
 
@@ -146,19 +144,20 @@
       const timer = setTimeout(() => controller.abort(), 20000);
 
       try {
-        const response = await fetch(INQUIRY_ENDPOINT, {
+        const response = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `2PM Suite Inquiry: ${topic}`,
+            from_name: '2PM Suite website',
+            replyto: email,
+            botcheck: Boolean(fieldValue('contactWebsite')),
             name,
             email,
             organization: org || 'Not specified',
             topic,
-            message,
-            _subject: `2PM Suite Inquiry: ${topic}`,
-            _replyto: email,
-            _template: 'table',
-            _honey: fieldValue('contactWebsite')
+            message
           }),
           signal: controller.signal
         });
