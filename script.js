@@ -105,7 +105,7 @@
      The access key is public by design: it only identifies the receiving inbox.
      ------------------------------------------------------------------------ */
   const INQUIRY_EMAIL = 'angie@2pmsuite.com';
-  const WEB3FORMS_ACCESS_KEY = 'WEB3FORMS_ACCESS_KEY_HERE';
+  const WEB3FORMS_ACCESS_KEY = 'adb8a2d4-5af2-4564-83a7-71ee94081ed3';
   const inquiryForm = document.getElementById('inquiryForm');
   const feedback = document.getElementById('inquiryFeedback');
 
