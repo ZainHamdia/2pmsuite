@@ -171,12 +171,7 @@
         showFeedback('var(--teal-700)', `Thank you, ${name}. Your inquiry has been sent.`);
       } catch (err) {
         console.error('Inquiry form delivery failed:', err);
-        showFeedback('#a33b4a', 'Your inquiry could not be sent. Please try again, or email ');
-        const link = document.createElement('a');
-        link.href = `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent(`2PM Suite Inquiry: ${topic}`)}&body=${encodeURIComponent(message)}`;
-        link.textContent = INQUIRY_EMAIL;
-        link.style.textDecoration = 'underline';
-        feedback.append(link, '.');
+        showFeedback('#a33b4a', `Your inquiry could not be sent. Please try again in a moment, or write to ${INQUIRY_EMAIL}.`);
       } finally {
         clearTimeout(timer);
         submitBtn.disabled = false;
